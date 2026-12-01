@@ -1,0 +1,38 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Log in · Siyara{% endblock %}
+
+{% block body %}
+    <div class="row justify-content-center">
+        <div class="col-md-9 col-lg-6 col-xl-5">
+            <section class="panel" aria-labelledby="login-title">
+                <p class="eyebrow mb-1">Your account</p>
+                <h1 class="mb-4" id="login-title">Log in</h1>
+
+                {% if error %}
+                    <div class="flash flash--error" role="alert">
+                        {{ error.messageKey|trans(error.messageData, 'security') }}
+                    </div>
+                {% endif %}
+
+                <form method="post" action="{{ path('app_login') }}">
+                    <div class="mb-3">
+                        <label class="form-label" for="login-email">E-mail address</label>
+                        <input class="form-control" type="email" id="login-email" name="_username"
+                               value="{{ last_username }}" autocomplete="email" maxlength="180" required autofocus>
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="form-label" for="login-password">Password</label>
+                        <input class="form-control" type="password" id="login-password" name="_password"
+                               autocomplete="current-password" required data-password-toggle>
+                    </div>
+
+                    <input type="hidden" name="_csrf_token" value="{{ csrf_token('authenticate') }}">
+
+                    <button class="btn btn-primary w-100" type="submit">Log in</button>
+                </form>
+            </section>
+        </div>
+    </div>
+{% endblock %}
