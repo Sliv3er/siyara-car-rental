@@ -1,3 +1,534 @@
+/*
+ * Siyara — visual system
+ *
+ * The look comes from the road: the blue bilingual direction signs of Tunisia,
+ * the yellow of the taxis and the dashed lane line. Sign blue carries the brand,
+ * taxi yellow is kept for the one main action of a page.
+ */
+
+:root {
+    --ink: #14171c;
+    --sign: #0b4a9b;
+    --sign-deep: #083672;
+    --taxi: #f5c518;
+    --taxi-deep: #dcae00;
+    --concrete: #edf0f3;
+    --paper: #ffffff;
+    --line: #c3cad4;
+    --muted: #4d5765;
+    --danger: #b42318;
+    --ok: #17663a;
+
+    --font-display: "Barlow Condensed", "Arial Narrow", sans-serif;
+    --font-body: "Public Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --font-arabic: "Noto Kufi Arabic", "Segoe UI", Tahoma, sans-serif;
+
+    --bs-body-font-family: var(--font-body);
+    --bs-body-color: var(--ink);
+    --bs-body-bg: var(--concrete);
+    --bs-link-color-rgb: 11, 74, 155;
+    --bs-link-hover-color-rgb: 8, 54, 114;
+    --bs-border-radius: 0.5rem;
+}
+
 body {
-    background-color: skyblue;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    line-height: 1.6;
+}
+
+main {
+    flex: 1 0 auto;
+}
+
+h1,
+h2,
+h3 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    line-height: 1.05;
+    letter-spacing: 0.005em;
+}
+
+h1 {
+    font-size: clamp(2.2rem, 5vw, 3.2rem);
+}
+
+h2 {
+    font-size: clamp(1.7rem, 3.4vw, 2.3rem);
+}
+
+h3 {
+    font-size: 1.45rem;
+}
+
+.eyebrow {
+    font-family: var(--font-display);
+    font-weight: 600;
+    font-size: 1rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+}
+
+:focus-visible {
+    outline: 3px solid var(--ink);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 2px var(--taxi);
+}
+
+.skip-link {
+    position: absolute;
+    left: 1rem;
+    top: -4rem;
+    z-index: 100;
+    padding: 0.5rem 1rem;
+    background: var(--taxi);
+    color: var(--ink);
+    font-weight: 700;
+    border-radius: 0 0 8px 8px;
+}
+
+.skip-link:focus {
+    top: 0;
+}
+
+/* ---------- Header ---------- */
+
+.site-header {
+    background: var(--paper);
+    border-bottom: 3px solid var(--ink);
+}
+
+.site-header .navbar {
+    padding-block: 0.65rem;
+}
+
+.brand-sign {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 0.4rem 0.95rem 0.45rem;
+    background: var(--sign);
+    color: #fff;
+    border-radius: 9px;
+    box-shadow: inset 0 0 0 2px var(--sign), inset 0 0 0 4px #fff;
+    text-decoration: none;
+}
+
+.brand-sign:hover,
+.brand-sign:focus {
+    color: #fff;
+    background: var(--sign-deep);
+    box-shadow: inset 0 0 0 2px var(--sign-deep), inset 0 0 0 4px #fff;
+}
+
+.brand-sign__ar {
+    font-family: var(--font-arabic);
+    font-weight: 700;
+    font-size: 0.8rem;
+    line-height: 1.35;
+}
+
+.brand-sign__la {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.3rem;
+    line-height: 1;
+    letter-spacing: 0.1em;
+}
+
+.site-header .nav-link {
+    font-weight: 600;
+    color: var(--ink);
+    border-bottom: 3px solid transparent;
+    padding-block: 0.35rem;
+}
+
+.site-header .nav-link:hover,
+.site-header .nav-link.active {
+    color: var(--sign);
+    border-bottom-color: var(--sign);
+}
+
+.navbar-toggler {
+    border: 2px solid var(--ink);
+    border-radius: 8px;
+    padding: 0.35rem 0.6rem;
+}
+
+.btn-nav-link {
+    background: none;
+    border: 0;
+    width: 100%;
+    text-align: left;
+}
+
+/* ---------- Buttons ---------- */
+
+.btn {
+    --bs-btn-font-family: var(--font-display);
+    --bs-btn-font-weight: 700;
+    --bs-btn-font-size: 1.15rem;
+    --bs-btn-padding-x: 1.3rem;
+    --bs-btn-padding-y: 0.5rem;
+    --bs-btn-border-width: 2px;
+    --bs-btn-border-radius: 8px;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+}
+
+.btn-primary {
+    --bs-btn-color: var(--ink);
+    --bs-btn-bg: var(--taxi);
+    --bs-btn-border-color: var(--ink);
+    --bs-btn-hover-color: var(--ink);
+    --bs-btn-hover-bg: var(--taxi-deep);
+    --bs-btn-hover-border-color: var(--ink);
+    --bs-btn-active-color: var(--ink);
+    --bs-btn-active-bg: var(--taxi-deep);
+    --bs-btn-active-border-color: var(--ink);
+    --bs-btn-disabled-color: var(--ink);
+    --bs-btn-disabled-bg: var(--taxi);
+    --bs-btn-disabled-border-color: var(--ink);
+}
+
+.btn-secondary {
+    --bs-btn-color: var(--ink);
+    --bs-btn-bg: var(--paper);
+    --bs-btn-border-color: var(--ink);
+    --bs-btn-hover-color: #fff;
+    --bs-btn-hover-bg: var(--ink);
+    --bs-btn-hover-border-color: var(--ink);
+    --bs-btn-active-color: #fff;
+    --bs-btn-active-bg: var(--ink);
+    --bs-btn-active-border-color: var(--ink);
+}
+
+.btn-sm {
+    --bs-btn-font-size: 1rem;
+    --bs-btn-padding-x: 0.9rem;
+    --bs-btn-padding-y: 0.3rem;
+}
+
+/* ---------- The road sign (hero) ---------- */
+
+.road-sign {
+    position: relative;
+    padding: clamp(2.2rem, 6vw, 4.5rem);
+    background: var(--sign);
+    color: #fff;
+    border-radius: 24px;
+}
+
+.road-sign::before {
+    content: "";
+    position: absolute;
+    inset: 10px;
+    border: 4px solid #fff;
+    border-radius: 15px;
+    pointer-events: none;
+}
+
+.road-sign__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-bottom: clamp(0.9rem, 2vw, 1.4rem);
+    margin-bottom: clamp(1.1rem, 2.6vw, 1.9rem);
+    border-bottom: 4px solid #fff;
+}
+
+.road-sign__arrow {
+    flex: 0 0 auto;
+    width: clamp(2.6rem, 6vw, 4.2rem);
+    height: auto;
+}
+
+.road-sign__ar {
+    margin: 0;
+    font-family: var(--font-arabic);
+    font-weight: 700;
+    font-size: clamp(1.5rem, 4vw, 2.7rem);
+    line-height: 1.5;
+}
+
+.road-sign__title {
+    max-width: 17ch;
+    margin: 0 0 1.1rem;
+    font-size: clamp(2.6rem, 7.4vw, 5.6rem);
+    line-height: 0.94;
+}
+
+.road-sign__lead {
+    max-width: 44ch;
+    margin: 0;
+    font-size: clamp(1.05rem, 1.6vw, 1.2rem);
+    color: #e3ecf8;
+}
+
+.road-sign__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.9rem 1.5rem;
+    margin-top: 1.8rem;
+}
+
+.road-sign a:not(.btn) {
+    color: #fff;
+    font-weight: 600;
+    text-underline-offset: 0.2em;
+}
+
+.road-sign :focus-visible {
+    outline-color: #fff;
+}
+
+/* A smaller sign, used beside forms */
+
+.road-sign--side {
+    padding: 2.1rem 1.9rem;
+    border-radius: 20px;
+}
+
+.road-sign--side::before {
+    inset: 8px;
+    border-width: 3px;
+    border-radius: 13px;
+}
+
+.road-sign--side h2 {
+    margin-bottom: 1rem;
+}
+
+.sign-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.sign-list li {
+    display: flex;
+    gap: 0.75rem;
+    align-items: baseline;
+    padding-block: 0.6rem;
+    border-top: 2px solid rgba(255, 255, 255, 0.45);
+}
+
+.sign-list li::before {
+    content: "\2192";
+    font-weight: 700;
+}
+
+/* ---------- Lane line (section divider) ---------- */
+
+.lane {
+    height: 4px;
+    border: 0;
+    margin: 0;
+    opacity: 1;
+    background: repeating-linear-gradient(90deg, var(--ink) 0 30px, transparent 30px 52px);
+}
+
+.lane--light {
+    background: repeating-linear-gradient(90deg, #fff 0 30px, transparent 30px 52px);
+}
+
+/* ---------- Booking steps ---------- */
+
+.steps {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+    gap: 1.5rem 2.5rem;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: step;
+}
+
+.steps li {
+    counter-increment: step;
+}
+
+.steps li::before {
+    content: counter(step);
+    display: block;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 4.5rem;
+    line-height: 0.9;
+    color: var(--sign);
+}
+
+.steps h3 {
+    margin: 0.5rem 0 0.35rem;
+}
+
+.steps p {
+    margin: 0;
+    color: var(--muted);
+}
+
+/* ---------- Panels and forms ---------- */
+
+.panel {
+    padding: clamp(1.4rem, 3vw, 2.2rem);
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+}
+
+.form-label {
+    font-weight: 600;
+    margin-bottom: 0.3rem;
+}
+
+.form-control {
+    border: 1.5px solid #8792a1;
+    border-radius: 8px;
+    padding: 0.6rem 0.8rem;
+}
+
+.form-control:focus {
+    border-color: var(--sign);
+    box-shadow: 0 0 0 3px rgba(11, 74, 155, 0.22);
+}
+
+.form-text {
+    color: var(--muted);
+}
+
+.invalid-feedback {
+    color: var(--danger);
+    font-weight: 500;
+}
+
+.form-control.is-invalid {
+    border-color: var(--danger);
+}
+
+.password-field {
+    position: relative;
+}
+
+.password-field .form-control {
+    padding-right: 4.6rem;
+}
+
+.password-toggle {
+    position: absolute;
+    top: 0.3rem;
+    right: 0.3rem;
+    padding: 0.3rem 0.6rem;
+    background: var(--concrete);
+    border: 0;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--ink);
+}
+
+/* ---------- Messages ---------- */
+
+.flash {
+    display: flex;
+    gap: 0.75rem;
+    margin-bottom: 1rem;
+    padding: 0.85rem 1.1rem;
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-left: 6px solid var(--ok);
+    border-radius: 10px;
+    font-weight: 500;
+}
+
+.flash--error {
+    border-left-color: var(--danger);
+}
+
+/* ---------- Account ---------- */
+
+.detail-list {
+    display: grid;
+    grid-template-columns: minmax(8rem, 12rem) 1fr;
+    gap: 0;
+    margin: 0;
+}
+
+.detail-list dt,
+.detail-list dd {
+    margin: 0;
+    padding-block: 0.7rem;
+    border-top: 1px solid var(--line);
+}
+
+.detail-list dt {
+    font-weight: 600;
+    color: var(--muted);
+}
+
+.detail-list dd {
+    overflow-wrap: anywhere;
+}
+
+/* ---------- Error pages: a speed-limit disc ---------- */
+
+.limit-sign {
+    display: grid;
+    place-items: center;
+    width: clamp(9rem, 30vw, 13rem);
+    aspect-ratio: 1;
+    margin-inline: auto;
+    background: var(--paper);
+    border: clamp(0.9rem, 3vw, 1.3rem) solid #c8102e;
+    border-radius: 50%;
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: clamp(3rem, 10vw, 4.6rem);
+    line-height: 1;
+    color: var(--ink);
+}
+
+/* ---------- Footer ---------- */
+
+.site-footer {
+    margin-top: 4rem;
+    background: var(--ink);
+    color: #cdd4dd;
+    font-size: 0.95rem;
+}
+
+.site-footer a {
+    color: #fff;
+}
+
+@media (max-width: 575.98px) {
+    .road-sign {
+        border-radius: 18px;
+    }
+
+    .road-sign::before {
+        inset: 7px;
+        border-width: 3px;
+        border-radius: 12px;
+    }
+
+    .detail-list {
+        grid-template-columns: 1fr;
+    }
+
+    .detail-list dd {
+        border-top: 0;
+        padding-top: 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
 }

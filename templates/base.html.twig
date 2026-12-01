@@ -1,24 +1,70 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
     <head>
         <meta charset="UTF-8">
-        <title>{% block title %}Welcome!{% endblock %}</title>
-        <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 128 128%22><text y=%221.2em%22 font-size=%2296%22>⚫️</text><text y=%221.3em%22 x=%220.2em%22 font-size=%2276%22 fill=%22%23fff%22>sf</text></svg>">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>{% block title %}Siyara Car Rental{% endblock %}</title>
+        <link rel="icon" type="image/svg+xml" href="{{ asset('images/favicon.svg') }}">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&amp;family=Noto+Kufi+Arabic:wght@700&amp;family=Public+Sans:wght@400;500;600;700&amp;display=swap">
         {% block stylesheets %}
+            <link rel="stylesheet" href="{{ asset('vendor/bootstrap/dist/css/bootstrap.min.css') }}">
+            <link rel="stylesheet" href="{{ asset('styles/app.css') }}">
         {% endblock %}
 
         {% block javascripts %}
             {% block importmap %}{{ importmap('app') }}{% endblock %}
         {% endblock %}
-
-        {% set frankenphp_hot_reload = app.request.server.get('FRANKENPHP_HOT_RELOAD') %}
-        {% if frankenphp_hot_reload %}
-        <meta name="frankenphp-hot-reload:url" content="{{ frankenphp_hot_reload }}">
-        <script src="https://cdn.jsdelivr.net/npm/idiomorph"></script>
-        <script src="https://cdn.jsdelivr.net/npm/frankenphp-hot-reload/+esm" type="module"></script>
-        {% endif %}
     </head>
     <body>
-        {% block body %}{% endblock %}
+        <a class="skip-link" href="#content">Skip to the content</a>
+
+        <header class="site-header">
+            <nav class="navbar navbar-expand-md" aria-label="Main">
+                <div class="container">
+                    <a class="brand-sign" href="{{ path('app_home') }}" aria-label="Siyara Car Rental, home">
+                        <span class="brand-sign__ar" lang="ar" dir="rtl">سيارة</span>
+                        <span class="brand-sign__la">SIYARA</span>
+                    </a>
+
+                    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#main-nav"
+                            aria-controls="main-nav" aria-expanded="false" aria-label="Open the menu">
+                        <span class="navbar-toggler-icon"></span>
+                    </button>
+
+                    <div class="collapse navbar-collapse" id="main-nav">
+                        {% set route = app.request.attributes.get('_route') %}
+                        <ul class="navbar-nav ms-md-4 me-auto gap-md-3">
+                            <li class="nav-item">
+                                <a class="nav-link{{ route == 'app_home' ? ' active' }}" href="{{ path('app_home') }}"
+                                   {% if route == 'app_home' %}aria-current="page"{% endif %}>Home</a>
+                            </li>
+                        </ul>
+                        {% block nav_account %}{% endblock %}
+                    </div>
+                </div>
+            </nav>
+        </header>
+
+        <main id="content" class="py-4 py-md-5">
+            <div class="container">
+                {% for type, messages in app.flashes %}
+                    {% for message in messages %}
+                        <div class="flash{{ type == 'error' ? ' flash--error' }}" role="status">{{ message }}</div>
+                    {% endfor %}
+                {% endfor %}
+
+                {% block body %}{% endblock %}
+            </div>
+        </main>
+
+        <footer class="site-footer">
+            <hr class="lane lane--light" aria-hidden="true">
+            <div class="container py-4 d-flex flex-column flex-md-row justify-content-between gap-2">
+                <span>Siyara Car Rental</span>
+                <span>Project of the module Secure Application Development, 2026 / 2027</span>
+            </div>
+        </footer>
     </body>
 </html>

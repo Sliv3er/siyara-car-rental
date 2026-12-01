@@ -4,6 +4,8 @@ framework:
         paths:
             - assets/
         missing_import_mode: strict
+        # Every current browser supports import maps: no third-party polyfill script.
+        importmap_polyfill: false
 
 when@prod:
     framework:

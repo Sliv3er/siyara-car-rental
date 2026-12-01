@@ -1,0 +1,5 @@
+{% extends '@Twig/Exception/_error_page.html.twig' %}
+
+{% set error_code = status_code|default(500) %}
+{% set error_title = 'The page could not be shown' %}
+{% set error_text = 'A problem happened on the site. Try again in a moment.' %}

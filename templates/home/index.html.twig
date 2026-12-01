@@ -1,0 +1,37 @@
+{% extends 'base.html.twig' %}
+
+{% block body %}
+    <section class="road-sign" aria-labelledby="hero-title">
+        <div class="road-sign__top">
+            <svg class="road-sign__arrow" viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+                <path d="M32 4 8 30h15v30h18V30h15z" fill="#fff"/>
+            </svg>
+            <p class="road-sign__ar" lang="ar" dir="rtl">كراء السيارات</p>
+        </div>
+
+        <h1 class="road-sign__title" id="hero-title">Your car is at the branch on the dates you chose.</h1>
+        <p class="road-sign__lead">Book online in three steps. You pay at the agency when you collect the keys.</p>
+
+        {% block hero_actions %}{% endblock %}
+    </section>
+
+    <section class="mt-5 pt-md-3" aria-labelledby="steps-title">
+        <p class="eyebrow mb-1">How it works</p>
+        <h2 class="mb-4" id="steps-title">A booking takes three steps</h2>
+
+        <ol class="steps">
+            <li>
+                <h3>Choose the dates</h3>
+                <p>The pick-up date and the return date decide which cars are free.</p>
+            </li>
+            <li>
+                <h3>Check the total</h3>
+                <p>A summary shows the number of days, the price per day and the total.</p>
+            </li>
+            <li>
+                <h3>Confirm the booking</h3>
+                <p>The booking stays pending until the agency confirms it. You can cancel before the start date.</p>
+            </li>
+        </ol>
+    </section>
+{% endblock %}
