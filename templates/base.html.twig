@@ -14,7 +14,8 @@
         {% endblock %}
 
         {% block javascripts %}
-            {% block importmap %}{{ importmap('app') }}{% endblock %}
+            {# The nonce lets the browser run these inline tags and no other. #}
+            {% block importmap %}{{ importmap('app', {nonce: csp_nonce()}) }}{% endblock %}
         {% endblock %}
     </head>
     <body>
@@ -35,7 +36,7 @@
 
                     <div class="collapse navbar-collapse" id="main-nav">
                         {% set route = app.request.attributes.get('_route') %}
-                        <ul class="navbar-nav ms-md-4 me-auto gap-md-3">
+                        <ul class="navbar-nav ms-md-4 me-auto gap-md-3 mt-3 mt-md-0">
                             <li class="nav-item">
                                 <a class="nav-link{{ route == 'app_home' ? ' active' }}" href="{{ path('app_home') }}"
                                    {% if route == 'app_home' %}aria-current="page"{% endif %}>Home</a>
