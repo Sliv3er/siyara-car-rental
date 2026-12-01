@@ -1,0 +1,27 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Edit my information · Siyara{% endblock %}
+
+{% block body %}
+    <div class="row justify-content-center">
+        <div class="col-md-10 col-lg-7">
+            <section class="panel" aria-labelledby="edit-title">
+                <p class="eyebrow mb-1">My account</p>
+                <h1 class="mb-4" id="edit-title">Edit my information</h1>
+
+                {{ form_start(form) }}
+                    <div class="row">
+                        <div class="col-sm-6">{{ form_row(form.firstName) }}</div>
+                        <div class="col-sm-6">{{ form_row(form.lastName) }}</div>
+                    </div>
+                    {{ form_row(form.phone) }}
+
+                    <div class="d-flex flex-wrap gap-3 mt-2">
+                        <button class="btn btn-primary" type="submit">Save changes</button>
+                        <a class="btn btn-secondary" href="{{ path('app_account') }}">Cancel</a>
+                    </div>
+                {{ form_end(form) }}
+            </section>
+        </div>
+    </div>
+{% endblock %}

@@ -14,7 +14,8 @@
         {% endblock %}
 
         {% block javascripts %}
-            {% block importmap %}{{ importmap('app') }}{% endblock %}
+            {# The nonce lets the browser run these inline tags and no other. #}
+            {% block importmap %}{{ importmap('app', {nonce: csp_nonce()}) }}{% endblock %}
         {% endblock %}
     </head>
     <body>
@@ -35,13 +36,33 @@
 
                     <div class="collapse navbar-collapse" id="main-nav">
                         {% set route = app.request.attributes.get('_route') %}
-                        <ul class="navbar-nav ms-md-4 me-auto gap-md-3">
+                        <ul class="navbar-nav ms-md-4 me-auto gap-md-3 mt-3 mt-md-0">
                             <li class="nav-item">
                                 <a class="nav-link{{ route == 'app_home' ? ' active' }}" href="{{ path('app_home') }}"
                                    {% if route == 'app_home' %}aria-current="page"{% endif %}>Home</a>
                             </li>
                         </ul>
-                        {% block nav_account %}{% endblock %}
+                        <ul class="navbar-nav align-items-md-center gap-md-3 mt-2 mt-md-0">
+                            {% if app.user %}
+                                <li class="nav-item">
+                                    <a class="nav-link{{ route starts with 'app_account' ? ' active' }}" href="{{ path('app_account') }}">My account</a>
+                                </li>
+                                <li class="nav-item mt-2 mt-md-0">
+                                    {# Logging out changes the session, so it is a POST with a CSRF token. #}
+                                    <form method="post" action="{{ path('app_logout') }}">
+                                        <input type="hidden" name="_csrf_token" value="{{ csrf_token('logout') }}">
+                                        <button class="btn btn-secondary btn-sm" type="submit">Log out</button>
+                                    </form>
+                                </li>
+                            {% else %}
+                                <li class="nav-item">
+                                    <a class="nav-link{{ route == 'app_login' ? ' active' }}" href="{{ path('app_login') }}">Log in</a>
+                                </li>
+                                <li class="nav-item mt-2 mt-md-0">
+                                    <a class="btn btn-primary btn-sm" href="{{ path('app_register') }}">Create account</a>
+                                </li>
+                            {% endif %}
+                        </ul>
                     </div>
                 </div>
             </nav>

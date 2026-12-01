@@ -1,29 +1,52 @@
 security:
-    # https://symfony.com/doc/current/security.html#registering-the-user-hashing-passwords
+    # Passwords are hashed with the best algorithm available on the server (bcrypt or argon2).
     password_hashers:
         Symfony\Component\Security\Core\User\PasswordAuthenticatedUserInterface: 'auto'
-    # https://symfony.com/doc/current/security.html#loading-the-user-the-user-provider
+
+    # An administrator can do everything a client can do.
+    role_hierarchy:
+        ROLE_ADMIN: ROLE_USER
+
     providers:
-        users_in_memory: { memory: null }
+        # Users are loaded from the database by their e-mail address.
+        app_user_provider:
+            entity:
+                class: App\Entity\User
+                property: email
+
     firewalls:
         dev:
             pattern: ^/(_profiler(/|$)|(_wdt|css|images|js)/)
             security: false
         main:
             lazy: true
-            provider: users_in_memory
+            provider: app_user_provider
+            # Refuses the login of a disabled account.
+            user_checker: App\Security\UserChecker
 
-            # activate different ways to authenticate
-            # https://symfony.com/doc/current/security.html#the-firewall
+            form_login:
+                login_path: app_login
+                check_path: app_login
+                # The login form carries a CSRF token.
+                enable_csrf: true
+                default_target_path: app_account
 
-            # https://symfony.com/doc/current/security/impersonating_user.html
-            # switch_user: true
+            logout:
+                path: app_logout
+                target: app_home
+                # Logging out is a POST request with a CSRF token.
+                enable_csrf: true
 
-    # Easy way to control access for large sections of your site
-    # Note: Only the *first* access control that matches will be used
+            # After 5 wrong attempts in one minute for the same e-mail and IP
+            # address, the login is blocked until the minute is over.
+            login_throttling:
+                max_attempts: 5
+                interval: '1 minute'
+
+    # Only the first rule that matches a request is used.
     access_control:
-        # - { path: ^/admin, roles: ROLE_ADMIN }
-        # - { path: ^/profile, roles: ROLE_USER }
+        - { path: ^/admin, roles: ROLE_ADMIN }
+        - { path: ^/account, roles: ROLE_USER }
 
 when@test:
     security:
