@@ -1,5 +1,7 @@
 twig:
     file_name_pattern: '*.twig'
+    # Forms are rendered with the Bootstrap 5 markup (labels, help texts, errors).
+    form_themes: ['bootstrap_5_layout.html.twig']
 
 when@test:
     twig:

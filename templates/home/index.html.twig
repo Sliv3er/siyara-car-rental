@@ -12,7 +12,14 @@
         <h1 class="road-sign__title" id="hero-title">Your car is at the branch on the dates you chose.</h1>
         <p class="road-sign__lead">Book online in three steps. You pay at the agency when you collect the keys.</p>
 
-        {% block hero_actions %}{% endblock %}
+        <div class="road-sign__actions">
+            {% if app.user %}
+                <a class="btn btn-primary" href="{{ path('app_account') }}">Open my account</a>
+            {% else %}
+                <a class="btn btn-primary" href="{{ path('app_register') }}">Create an account</a>
+                <a href="{{ path('app_login') }}">I already have an account</a>
+            {% endif %}
+        </div>
     </section>
 
     <section class="mt-5 pt-md-3" aria-labelledby="steps-title">

@@ -1,0 +1,47 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Create an account · Siyara{% endblock %}
+
+{% block body %}
+    <div class="row g-4 g-lg-5 align-items-start">
+        <div class="col-lg-7">
+            <section class="panel" aria-labelledby="register-title">
+                <p class="eyebrow mb-1">New client</p>
+                <h1 class="mb-4" id="register-title">Create an account</h1>
+
+                {{ form_start(form) }}
+                    <div class="row">
+                        <div class="col-sm-6">{{ form_row(form.firstName) }}</div>
+                        <div class="col-sm-6">{{ form_row(form.lastName) }}</div>
+                    </div>
+                    {{ form_row(form.email) }}
+                    {{ form_row(form.phone) }}
+                    <div class="row">
+                        <div class="col-sm-6">{{ form_row(form.plainPassword.first) }}</div>
+                        <div class="col-sm-6">
+                            {{ form_row(form.plainPassword.second, {
+                                attr: {'data-password-confirms': form.plainPassword.first.vars.id}
+                            }) }}
+                        </div>
+                    </div>
+
+                    <button class="btn btn-primary mt-2" type="submit">Create my account</button>
+                {{ form_end(form) }}
+
+                <p class="mt-4 mb-0">Already a client? <a href="{{ path('app_login') }}">Log in</a></p>
+            </section>
+        </div>
+
+        <aside class="col-lg-5">
+            <div class="road-sign road-sign--side">
+                <h2>With an account you can</h2>
+                <ul class="sign-list">
+                    <li>Book a car for the dates you want</li>
+                    <li>Follow the status of each booking</li>
+                    <li>Cancel a booking before its start date</li>
+                    <li>Rate a car after the rental</li>
+                </ul>
+            </div>
+        </aside>
+    </div>
+{% endblock %}
