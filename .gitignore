@@ -37,3 +37,8 @@ Thumbs.db
 # Database dumps and logs
 *.sql
 *.log
+
+###> symfony/phpunit-bridge ###
+.phpunit.result.cache
+/phpunit.xml
+###< symfony/phpunit-bridge ###
