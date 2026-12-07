@@ -14,6 +14,9 @@ branches, the bookings, the clients and the reviews from a dashboard with statis
 - English: [docs/Ghodhbane_Benalaya_Project_Specifications_EN.pdf](docs/Ghodhbane_Benalaya_Project_Specifications_EN.pdf)
 - Français : [docs/Ghodhbane_Benalaya_Cahier_des_charges_FR.pdf](docs/Ghodhbane_Benalaya_Cahier_des_charges_FR.pdf)
 
+**UML diagrams (use case, class, sequence), in French:**
+[docs/Ghodhbane_Benalaya_Diagrammes_UML_FR.pdf](docs/Ghodhbane_Benalaya_Diagrammes_UML_FR.pdf)
+
 ## Status
 
 The work follows the six phases of the specifications.
